@@ -1,16 +1,19 @@
-## Hi there 👋
+# Harsh Digital Studio
 
-<!--
-**Harsh-IITM30/Harsh-IITM30** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Web design and development studio building industry-specific websites — hotels, venues, clinics, salons, fitness, real estate, restaurants and interiors.
 
-Here are some ideas to get you started:
+## Live portfolio websites
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- [The Grand Aurelle — Luxury Hotel, Udaipur](https://hotel1.harshdigitalstudio.com)
+- [Aurelia Grand — Banquet Hall & Wedding Venue, New Delhi](https://banquet1.harshdigitalstudio.com)
+- [APEX Athletic Club — Gym, New Delhi](https://gym1.harshdigitalstudio.com)
+- [Maison Éclat — Beauty Salon, Kanpur](https://salon1.harshdigitalstudio.com)
+- [Véra Specialist Care — Internal Medicine, Kanpur](https://doctor1.harshdigitalstudio.com)
+- [Soléara Resorts — Island, Beach & Clifftop Resorts](https://resorts1.harshdigitalstudio.com)
+- [Clarity Dental Studio — Dentist, New Delhi](https://dental1.harshdigitalstudio.com)
+- [EverAfter Estates — Wedding Venues](https://wedding1.harshdigitalstudio.com)
+- [Meridian Estates — Real Estate Developer](https://realestate1.harshdigitalstudio.com)
+- [NOIR & SAFFRON — Fine Dining Restaurant, New Delhi](https://restaurant1.harshdigitalstudio.com)
+- [Atelier Noir — Interior Design Studio, New Delhi](https://interiors1.harshdigitalstudio.com)
+
+Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
