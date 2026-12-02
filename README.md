@@ -19,7 +19,7 @@ Web design and development studio building industry-specific websites — hotels
 - [Aurelia Dental Studio v2 — 62-page edition with dentist bios, New Delhi](https://dentalclinicclstyle2.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-dental-studio-v2)
 - [Mr FOXY — Premium Makhana E-commerce Store, Bihar](https://mrfoxyclmp.harshdigitalstudio.com) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/mr-foxy-makhana-store)
 - [Mr FOXY — Admin & Backend (Cloudflare Workers + D1 API, admin dashboard)](https://mrfoxyclmp.harshdigitalstudio.com/#admin) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/mr-foxy-backend)
-- [BURGER THEORY — 3D Scroll Café Website](https://harsh-iitm30.github.io/Harsh-IITM30/3d-scroll-cafe-website/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-cafe-website)
-- [AURUM One — 3D Scroll Coffee Machine Website](https://harsh-iitm30.github.io/Harsh-IITM30/3d-scroll-coffee-website/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-coffee-website)
+- [BURGER THEORY — 3D Scroll Café Website](https://3dscrollburger.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-cafe-website)
+- [AURUM One — 3D Scroll Coffee Machine Website](https://3dscrollcoffee.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-coffee-website)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
