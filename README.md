@@ -15,6 +15,7 @@ Web design and development studio building industry-specific websites — hotels
 - [Meridian Estates — Real Estate Developer](https://realestate1.harshdigitalstudio.com)
 - [NOIR & SAFFRON — Fine Dining Restaurant, New Delhi](https://restaurant1.harshdigitalstudio.com)
 - [Atelier Noir — Interior Design Studio, New Delhi](https://interiors1.harshdigitalstudio.com)
+- [Peakline Roofing Co. — Roofing Services & Free Estimates](https://roofingservicemp.harshdigitalstudio.com/)
 - [Aurelia Dental Studio — Premium Dental Clinic, New Delhi](https://dentalclinicstyle1.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-dental-studio)
 - [Aurelia Dental Studio v2 — 62-page edition with dentist bios, New Delhi](https://dentalclinicclstyle2.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-dental-studio-v2)
 - [Mr FOXY — Premium Makhana E-commerce Store, Bihar](https://mrfoxyclmp.harshdigitalstudio.com) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/mr-foxy-makhana-store)
