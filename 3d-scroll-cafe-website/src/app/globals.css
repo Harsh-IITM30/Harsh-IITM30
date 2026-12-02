@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #090909;
+  --color-ember: #e8611a;
+  --color-gold: #f5b02e;
+  --color-cream: #f3e9d7;
+  --font-sans: var(--font-display);
+}
+
+html { background: #090909; }
+body {
+  background: #090909;
+  color: #f3e9d7;
+  font-family: var(--font-display), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #e8611a; color: #090909; }
+
+.display {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #f5b02e;
+}
+.molten {
+  background: linear-gradient(180deg, #f9d27a 0%, #f5b02e 40%, #e8611a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* hairline CTA: no pill, no rounded card */
+.cta {
+  display: inline-flex; align-items: center; gap: 0.9rem;
+  padding: 1.05rem 1.6rem;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  border: 1px solid rgba(243, 233, 215, 0.28);
+  transition: background .4s, color .4s, border-color .4s;
+}
+.cta:hover { background: #f3e9d7; color: #090909; border-color: #f3e9d7; }
+.cta-solid { background: #e8611a; border-color: #e8611a; color: #090909; }
+.cta-solid:hover { background: #f5b02e; border-color: #f5b02e; }
+
+/* media melts into the page instead of sitting in a rectangle */
+.blend { mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 45%, transparent 100%); }
+.vignette { background: radial-gradient(ellipse at center, transparent 35%, #090909 92%); }
+
+.grain {
+  pointer-events: none; position: fixed; inset: -50%; z-index: 60; opacity: .06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 50%{transform:translate(-4%,3%)} 100%{transform:translate(3%,-2%)} }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* hidden until the GSAP intro reveals them (avoids a pre-hydration flash) */
+.l1 .ch, .l2 .ch, .hero-sub > * { opacity: 0; }
+@keyframes steam {
+  0% { transform: translateY(20%) scaleX(.6); opacity: 0; }
+  30% { opacity: .9; }
+  100% { transform: translateY(-60%) scaleX(1.4) skewX(8deg); opacity: 0; }
+}
+/* split chars are their own layers, so the gradient must live on each one */
+.molten .ch {
+  background: linear-gradient(180deg, #f9d27a 0%, #f5b02e 40%, #e8611a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* layers drift gently only while apart (--apart: 0 assembled → 1 fully separated) */
+@keyframes float-layer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(calc(var(--apart, 0) * -12px)) rotate(calc(var(--apart, 0) * 1.5deg)); }
+}
+.float-layer { animation: float-layer 4.2s ease-in-out infinite; }

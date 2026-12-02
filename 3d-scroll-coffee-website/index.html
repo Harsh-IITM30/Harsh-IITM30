@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM One — Espresso, Elevated</title>
+<style>
+  :root {
+    --bg: #0a0908;
+    --brass: #c9a050;
+    --brass-bright: #e8c477;
+    --text: #f5f0e8;
+    --text-dim: rgba(245, 240, 232, 0.55);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── loader ── */
+  #loader {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 28px;
+    transition: opacity 0.8s ease;
+  }
+  #loader.done { opacity: 0; pointer-events: none; }
+  #loader .mark {
+    font-size: 15px; letter-spacing: 0.5em; text-indent: 0.5em;
+    color: var(--brass); text-transform: uppercase; font-weight: 500;
+  }
+  #loader .bar {
+    width: 180px; height: 1px; background: rgba(201, 160, 80, 0.2);
+    overflow: hidden; position: relative;
+  }
+  #loader .bar i {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: var(--brass); display: block;
+    transition: width 0.2s ease;
+  }
+
+  /* ── scroll stage ── */
+  #track { height: 800vh; position: relative; }
+  #stage {
+    position: sticky; top: 0; height: 100vh; width: 100%;
+    overflow: hidden;
+  }
+  #film {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block;
+  }
+  #vignette {
+    position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background:
+      radial-gradient(ellipse 62% 68% at 50% 50%, transparent 52%, rgba(10, 9, 8, 0.9) 96%),
+      linear-gradient(to right, rgba(10, 9, 8, 0.9), transparent 18%, transparent 82%, rgba(10, 9, 8, 0.9));
+  }
+
+  /* ── captions ── */
+  .caption {
+    position: absolute; z-index: 10;
+    opacity: 0; pointer-events: none;
+    will-change: opacity, transform;
+  }
+  .caption h1 {
+    font-size: clamp(44px, 7vw, 96px);
+    font-weight: 600; letter-spacing: -0.02em; line-height: 1.02;
+  }
+  .caption h2 {
+    font-size: clamp(30px, 4.2vw, 60px);
+    font-weight: 600; letter-spacing: -0.015em; line-height: 1.05;
+  }
+  .caption p {
+    margin-top: 14px;
+    font-size: clamp(15px, 1.4vw, 20px);
+    color: var(--text-dim); font-weight: 400; letter-spacing: 0.01em;
+    max-width: 34ch;
+  }
+  .caption .brass { color: var(--brass-bright); }
+
+  .cap-center { left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .cap-center p { margin-left: auto; margin-right: auto; }
+  .cap-left { left: 7vw; top: 50%; transform: translateY(-50%); }
+  .cap-right { right: 7vw; top: 50%; transform: translateY(-50%); text-align: right; }
+  .cap-right p { margin-left: auto; }
+  .cap-top { left: 50%; top: 12vh; transform: translateX(-50%); text-align: center; }
+  .cap-bottom { left: 50%; bottom: 10vh; transform: translateX(-50%); text-align: center; }
+
+  #scroll-cue {
+    position: absolute; bottom: 4.5vh; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: var(--text-dim); font-size: 12px; letter-spacing: 0.3em; text-indent: 0.3em;
+    text-transform: uppercase;
+    transition: opacity 0.5s ease;
+  }
+  #scroll-cue::after {
+    content: ""; width: 1px; height: 34px;
+    background: linear-gradient(to bottom, var(--brass), transparent);
+    animation: cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(8px); opacity: 0.4; }
+  }
+
+  /* ── final CTA ── */
+  .cta {
+    margin-top: 30px; pointer-events: auto;
+    display: inline-block;
+    padding: 14px 38px;
+    border: 1px solid var(--brass);
+    border-radius: 100px;
+    color: var(--brass-bright); text-decoration: none;
+    font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .cta:hover { background: var(--brass); color: #0a0908; }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="mark">Aurum</div>
+  <div class="bar"><i id="loadbar"></i></div>
+</div>
+
+<div id="track">
+  <div id="stage">
+    <canvas id="film"></canvas>
+    <div id="vignette"></div>
+
+    <div class="caption cap-center" data-in="-0.05" data-hold="0.02" data-out="0.06">
+      <h1>AURUM <span class="brass">One</span></h1>
+      <p>Espresso, elevated.</p>
+    </div>
+
+    <div class="caption cap-left" data-in="0.075" data-hold="0.11" data-out="0.15">
+      <h2>Born in<br>the dark.</h2>
+      <p>Matte black. Brushed brass. Nothing you don't need.</p>
+    </div>
+
+    <div class="caption cap-left" data-in="0.20" data-hold="0.25" data-out="0.31">
+      <h2>It begins<br>with the bean.</h2>
+      <p>Single-origin. Roasted to the edge of sweetness.</p>
+    </div>
+
+    <div class="caption cap-right" data-in="0.41" data-hold="0.455" data-out="0.495">
+      <h2>Precision.<br><span class="brass">Assembled.</span></h2>
+      <p>212 parts, machined to a tenth of a millimetre.</p>
+    </div>
+
+    <div class="caption cap-left" data-in="0.53" data-hold="0.58" data-out="0.64">
+      <h2>Ninety-three<br>degrees. <span class="brass">Exactly.</span></h2>
+      <p>Twin PID boilers hold temperature to half a degree.</p>
+    </div>
+
+    <div class="caption cap-left" data-in="0.69" data-hold="0.74" data-out="0.80">
+      <h2>Twenty-five seconds<br>to <span class="brass">perfection.</span></h2>
+      <p>A slow pour. A dense, tiger-striped crema.</p>
+    </div>
+
+    <div class="caption cap-bottom" data-in="0.88" data-hold="0.96" data-out="1.1">
+      <h1>AURUM <span class="brass">One</span></h1>
+      <p>The gold standard of espresso.</p>
+      <a class="cta" href="#reserve">Reserve yours</a>
+    </div>
+
+    <div id="scroll-cue">Scroll</div>
+  </div>
+</div>
+
+<style>
+  /* ── sticky nav (appears after the film) ── */
+  #brandnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 4vw;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    opacity: 0; pointer-events: none; transform: translateY(-8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  #brandnav.on { opacity: 1; pointer-events: auto; transform: none; }
+  #brandnav .mark { letter-spacing: 0.4em; text-indent: 0.4em; font-size: 13px; color: var(--brass); text-transform: uppercase; }
+  #brandnav .links { display: flex; gap: 2.4vw; }
+  #brandnav a { color: var(--text-dim); text-decoration: none; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.25s; }
+  #brandnav a:hover { color: var(--text); }
+  @media (max-width: 640px) { #brandnav .links { display: none; } }
+  #brandnav .navcta { border: 1px solid var(--brass); border-radius: 100px; padding: 8px 22px; color: var(--brass); }
+
+  /* ── shared section chrome ── */
+  .bp { position: relative; padding: 14vh 7vw; max-width: 1500px; margin: 0 auto; }
+  .bp .kicker { font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--brass); margin-bottom: 18px; }
+  .bp h2 { font-weight: 650; letter-spacing: -0.03em; line-height: 1.0; font-size: clamp(34px, 4.6vw, 68px); }
+  .bp p.lead { color: var(--text-dim); font-size: clamp(14px, 1.3vw, 18px); line-height: 1.7; max-width: 44ch; }
+  [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(.2,.6,.2,1), transform 0.8s cubic-bezier(.2,.6,.2,1); }
+  [data-reveal].in { opacity: 1; transform: none; }
+
+  .bp-split { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
+  .bp-split img { width: 100%; border-radius: 6px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 60%, transparent 100%); }
+  .bp-split.flip > :first-child { order: 2; }
+  @media (max-width: 800px) { .bp-split { grid-template-columns: 1fr; } .bp-split.flip > :first-child { order: 0; } }
+
+  .bp-manifesto { text-align: center; padding: 22vh 7vw; }
+  .bp-manifesto h2 { font-size: clamp(40px, 7vw, 110px); max-width: 16ch; margin: 0 auto; }
+
+  .bp-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8vw; text-align: center; }
+  .bp-stats .num { font-weight: 650; letter-spacing: -0.02em; font-size: clamp(38px, 5vw, 76px); color: var(--brass); }
+  .bp-stats .lbl { margin-top: 6px; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-dim); }
+
+  .bp-specs table { width: 100%; max-width: 760px; margin: 0 auto; border-collapse: collapse; }
+  .bp-specs td { padding: 16px 8px; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); font-size: clamp(13px, 1.2vw, 16px); }
+  .bp-specs td:first-child { color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; }
+  .bp-specs td:last-child { text-align: right; }
+
+  .bp-quote { text-align: center; max-width: 34ch; margin: 0 auto; }
+  .bp-quote blockquote { font-size: clamp(22px, 2.8vw, 40px); font-weight: 550; letter-spacing: -0.02em; line-height: 1.25; }
+  .bp-quote cite { display: block; margin-top: 22px; font-style: normal; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-dim); }
+
+  .bp-gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+  .bp-gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+  .bp-gallery .g1 { grid-column: span 7; aspect-ratio: 4/3; }
+  .bp-gallery .g2 { grid-column: span 5; aspect-ratio: 4/5; }
+  .bp-gallery .g3 { grid-column: span 5; aspect-ratio: 1/1; }
+  .bp-gallery .g4 { grid-column: span 7; aspect-ratio: 16/10; }
+  @media (max-width: 800px) { .bp-gallery img { grid-column: span 12 !important; } }
+
+  .bp-ctaband { text-align: center; padding: 20vh 7vw; }
+
+  footer.bp-footer { border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); padding: 9vh 7vw 6vh; }
+  .bp-footer .cols { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 5vw; max-width: 1500px; margin: 0 auto; }
+  .bp-footer h4 { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px; }
+  .bp-footer a { display: block; color: var(--text-dim); text-decoration: none; font-size: 14px; margin-bottom: 10px; }
+  .bp-footer a:hover { color: var(--text); }
+  .bp-footer .fine { margin-top: 8vh; text-align: center; font-size: 11px; letter-spacing: 0.2em; color: color-mix(in srgb, var(--text) 30%, transparent); text-transform: uppercase; }
+  @media (max-width: 800px) { .bp-footer .cols { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<nav id="brandnav">
+  <span class="mark">Aurum</span>
+  <div class="links">
+    <a href="#story">Story</a><a href="#craft">Craft</a><a href="#specs">Specs</a><a href="#gallery">Gallery</a>
+  </div>
+  <a class="navcta" href="#reserve">Reserve</a>
+</nav>
+
+<section class="bp bp-manifesto" id="story">
+  <div data-reveal><p class="kicker">Aurum</p><h2>Great coffee is patience, engineered.</h2></div>
+</section>
+
+<section class="bp">
+  <div class="bp-split">
+    <div data-reveal><p class="kicker">Origin</p><h2>Built for the second cup.</h2><p class="lead">Every machine we owned made one good shot and a dozen compromises. So we started over with one rule: every shot should taste like the first.</p></div>
+    <img data-reveal src="img/origin.webp" alt="AURUM One espresso machine" />
+  </div>
+</section>
+
+<section class="bp" id="craft">
+  <div class="bp-split flip">
+    <div data-reveal><p class="kicker">Craft — 01</p><h2>Copper inside.<br>Brass outside.</h2><p class="lead">Hand-bent copper lines feed a twin-boiler core. Nothing is plastic where heat or water touches.</p></div>
+    <img data-reveal src="img/internals.webp" alt="Copper pipework and boiler inside the machine" />
+  </div>
+</section>
+
+<section class="bp">
+  <div class="bp-split">
+    <div data-reveal><p class="kicker">Craft — 02</p><h2>Crema, by design.</h2><p class="lead">Nine bars, a slow pre-infusion, a 58 mm brass group. The tiger stripes are the proof.</p></div>
+    <img data-reveal src="img/crema.webp" alt="Espresso crema seen from above" />
+  </div>
+</section>
+<section class="bp"><div class="bp-stats">
+  <div data-reveal><div class="num">212</div><div class="lbl">parts</div></div>
+  <div data-reveal><div class="num">58 mm</div><div class="lbl">brass group</div></div>
+  <div data-reveal><div class="num">9 bar</div><div class="lbl">extraction</div></div>
+  <div data-reveal><div class="num">18 h</div><div class="lbl">hand assembly</div></div>
+</div></section>
+
+<section class="bp bp-specs" id="specs">
+  <div data-reveal><p class="kicker" style="text-align:center">Specifications</p>
+  <table>
+    <tr><td>Boilers</td><td>Twin PID, 0.5 °C stability</td></tr>
+    <tr><td>Group</td><td>58 mm brushed brass</td></tr>
+    <tr><td>Pump</td><td>Rotary, 9 bar</td></tr>
+    <tr><td>Grinder</td><td>Integrated 64 mm flat burrs</td></tr>
+    <tr><td>Finish</td><td>Matte black powder coat, brass trim</td></tr>
+    <tr><td>Dimensions</td><td>38 × 42 × 46 cm · 24 kg</td></tr>
+  </table></div>
+</section>
+
+<section class="bp bp-quote">
+  <div data-reveal><blockquote>“It makes my café sound nervous.”</blockquote><cite>Early owner, Lisbon</cite></div>
+</section>
+
+<section class="bp" id="gallery"><div class="bp-gallery">
+  <img class="g1" data-reveal src="img/beans.webp" alt="Roasted coffee beans" loading="lazy" /><img class="g2" data-reveal src="img/portafilter.webp" alt="Brass portafilter handle" loading="lazy" />
+  <img class="g3" data-reveal src="img/panel.webp" alt="AURUM One control panel" loading="lazy" /><img class="g4" data-reveal src="img/exploded.webp" alt="AURUM One exploded view" loading="lazy" />
+</div></section>
+
+<section class="bp bp-ctaband" id="reserve">
+  <div data-reveal><h2>Every shot,<br>like the first.</h2><br /><a class="cta" href="#">Reserve yours — $2,900</a></div>
+</section>
+
+<footer class="bp-footer">
+  <div class="cols">
+    <div><span style="letter-spacing:0.4em;text-transform:uppercase;color:var(--brass);font-size:13px">Aurum</span>
+      <p class="lead" style="margin-top:14px;font-size:13px">Espresso machines, hand-assembled in small batches.</p></div>
+    <div><h4>Product</h4><a href="#story">Story</a><a href="#craft">Craft</a><a href="#specs">Specs</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Journal</a><a href="#">Stockists</a></div>
+    <div><h4>Support</h4><a href="#">Care</a><a href="#">Warranty</a><a href="#">Contact</a></div>
+  </div>
+  <p class="fine">© 2026 Aurum. A concept built with AI. All imagery generated.</p>
+</footer>
+
+<script>
+  // reveal-on-scroll + nav after film
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+    { threshold: 0.18 }
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+  // fallback: IO callbacks can be throttled/skipped on instant jumps and
+  // backgrounded tabs — reveal anything already above the fold on scroll
+  const revealNow = () => document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.92 && r.bottom > 0) el.classList.add("in");
+  });
+  addEventListener("scroll", revealNow, { passive: true });
+  revealNow();
+  const nav = document.getElementById("brandnav");
+  const filmEnd = () => (document.getElementById("track")?.offsetHeight ?? innerHeight * 3) - innerHeight;
+  addEventListener("scroll", () => nav.classList.toggle("on", scrollY > filmEnd() * 0.95), { passive: true });
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>
