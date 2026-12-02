@@ -16,5 +16,6 @@ Web design and development studio building industry-specific websites — hotels
 - [NOIR & SAFFRON — Fine Dining Restaurant, New Delhi](https://restaurant1.harshdigitalstudio.com)
 - [Atelier Noir — Interior Design Studio, New Delhi](https://interiors1.harshdigitalstudio.com)
 - [Aurelia Dental Studio — Premium Dental Clinic, New Delhi](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-dental-studio)
+- [Aurelia Dental Studio v2 — 62-page edition with dentist bios, New Delhi](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-dental-studio-v2)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
