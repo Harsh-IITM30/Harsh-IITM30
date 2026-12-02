@@ -7,7 +7,11 @@ https://<user>.github.io/<repo>/<folder>/. Source files in the repository are no
 import os, re, shutil, sys, pathlib
 
 repo = sys.argv[1]                     # e.g. Harsh-IITM30
-static = ["aurelia-dental-studio", "aurelia-dental-studio-v2", "3d-scroll-coffee-website"]
+static = ["aurelia-dental-studio", "aurelia-dental-studio-v2"]
+REDIRECTS = {"3d-scroll-cafe-website": "https://3dscrollburger.harshdigitalstudio.com/",
+             "3d-scroll-coffee-website": "https://3dscrollcoffee.harshdigitalstudio.com/",
+             "aurelia-dental-studio": "https://dentalclinicstyle1.harshdigitalstudio.com/",
+             "aurelia-dental-studio-v2": "https://dentalclinicclstyle2.harshdigitalstudio.com/"}
 out = pathlib.Path("_site"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
 
 ATTR = re.compile(r'(\b(?:href|src|action|poster|data-src)\s*=\s*["\'])/(?!/)')
@@ -33,12 +37,19 @@ for name in static:
         if t != o:
             p.write_text(t, encoding="utf-8")
 
-cafe = pathlib.Path("3d-scroll-cafe-website/out")
-if cafe.is_dir():
-    shutil.copytree(cafe, out / "3d-scroll-cafe-website")
+# sites with their own domain: every old GitHub Pages address forwards there
+for name, url in REDIRECTS.items():
+    d = out / name
+    if d.exists(): shutil.rmtree(d)
+    d.mkdir()
+    page = (f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{url}">'
+            f'<meta http-equiv="refresh" content="0; url={url}"><meta name="robots" content="noindex">'
+            f'<script>location.replace("{url}")</script><p>This site has moved to <a href="{url}">{url}</a>.</p>')
+    (d / "index.html").write_text(page, encoding="utf-8")
+    (d / "404.html").write_text(page, encoding="utf-8")
 
 (out / ".nojekyll").write_text("")
-links = "".join(f'<li><a href="{d}/">{d}</a></li>' for d in static + ["3d-scroll-cafe-website"])
+links = "".join(f'<li><a href="{u}">{d}</a></li>' for d, u in REDIRECTS.items())
 (out / "index.html").write_text(f'<!doctype html><meta charset="utf-8"><title>Harsh Digital Studio — portfolio</title>'
     f'<meta name="robots" content="noindex"><h1>Harsh Digital Studio</h1><ul>{links}</ul>'
     f'<p><a href="https://github.com/{os.environ.get("GITHUB_REPOSITORY", "Harsh-IITM30/Harsh-IITM30")}">GitHub</a></p>', encoding="utf-8")

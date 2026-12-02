@@ -2,7 +2,7 @@
 
 A cinematic, Apple-style scroll-driven website for a premium burger café.
 
-**Live:** https://harsh-iitm30.github.io/3d-scroll-cafe-website/
+> ### 🔗 Live website: **[3dscrollburger.harshdigitalstudio.com](https://3dscrollburger.harshdigitalstudio.com/)**
 
 ## What it does
 
