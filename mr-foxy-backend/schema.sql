@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS docs (coll TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (coll, id));
+CREATE INDEX IF NOT EXISTS docs_coll_updated ON docs(coll, updated);
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, vid TEXT NOT NULL, email TEXT, name TEXT, phone TEXT, ts INTEGER, total REAL, status TEXT, pay_status TEXT, fulfil TEXT, demo INTEGER DEFAULT 0, data TEXT);
+CREATE INDEX IF NOT EXISTS orders_vid ON orders(vid);
+CREATE INDEX IF NOT EXISTS orders_email ON orders(email);
+CREATE INDEX IF NOT EXISTS orders_ts ON orders(ts);
+CREATE TABLE IF NOT EXISTS customers_idx (email TEXT PRIMARY KEY, name TEXT, phone TEXT, orders INTEGER, spent REAL, first_ts INTEGER, last_ts INTEGER, type TEXT, demo INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS visits (sid TEXT PRIMARY KEY, vid TEXT NOT NULL, first_ts INTEGER, last_ts INTEGER, pages INTEGER, path TEXT, ref TEXT, device TEXT, country TEXT);
+CREATE INDEX IF NOT EXISTS visits_last ON visits(last_ts);
+CREATE INDEX IF NOT EXISTS visits_first ON visits(first_ts);
+CREATE TABLE IF NOT EXISTS pageviews (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, vid TEXT, ts INTEGER, path TEXT);
+CREATE INDEX IF NOT EXISTS pageviews_ts ON pageviews(ts);
+CREATE TABLE IF NOT EXISTS login_fail (ip TEXT, ts INTEGER);
+CREATE INDEX IF NOT EXISTS login_fail_ip ON login_fail(ip, ts);

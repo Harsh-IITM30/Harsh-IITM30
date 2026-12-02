@@ -1,0 +1,15 @@
+# Copy to wrangler.toml and fill in your own database id.
+name = "mrfoxyclmp-api"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mrfoxyclmp"
+database_id = "<your-d1-database-id>"
+
+# Secrets (never commit these):
+#   wrangler secret put TOKEN_SECRET   # random string used to sign admin sign-in tokens
+#   wrangler secret put ADMIN_HASH     # sha256(lowercase(email) + "|" + password)
+# Optional vars:
+#   EXTRA_ORIGINS = "https://staging.example.com"   # extra allowed CORS origins, comma-separated
