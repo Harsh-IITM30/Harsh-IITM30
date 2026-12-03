@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve — ONDESSA</title>
+<meta name="description" content="Check availability and get in touch with Ondessa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav id="brandnav" aria-label="Main">
+  <a class="mark" href="index.html">ONDESSA</a>
+  <div class="links"><a href="story.html">Story</a><a href="suites.html">Suites</a><a href="dining.html">Dining</a><a href="bar.html">Bar</a><a href="spa.html">Spa</a><a href="pool.html">Pool</a><a href="gallery.html">Gallery</a><a class="only-m" href="reserve.html">Reserve</a></div>
+  <a class="navcta" href="reserve.html">Reserve</a>
+  <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+</nav>
+<main>
+<header class="page-hero">
+  <img src="img/entrance.webp" alt="Lantern-lit entrance at dusk">
+  <div class="inner" data-stagger>
+    <p class="kicker" data-reveal style="font-size:11px;letter-spacing:0.38em;text-transform:uppercase;color:var(--brass)">Reserve</p>
+    <h1 data-reveal>The horizon is <em>waiting.</em></h1>
+    <p data-reveal>Tell us when you'd like to come. We'll take care of the rest.</p>
+  </div>
+</header><section class="bp bp-ctaband" style="padding-top:10vh"><div data-reveal>
+  <p class="kicker">Check availability</p><h2>Plan <em>your stay.</em></h2>
+  <form class="reserve big">
+    <label>Arrive<input type="date" required></label>
+    <label>Depart<input type="date" required></label>
+    <label>Guests<select><option>2 guests</option><option>1 guest</option><option>3 guests</option><option>4 guests</option></select></label>
+    <label>Suite<select><option>Horizon Suite</option><option>Cliff Villa</option><option>Lighthouse Penthouse</option></select></label>
+    <label class="full">Anything we should know?<textarea placeholder="Celebrations, dietary needs, arrival time…"></textarea></label>
+    <button class="cta" type="submit">Check availability</button>
+  </form>
+  <p class="reserve-note" id="note" role="status"></p>
+</div></section><section class="bp" style="text-align:center"><div data-reveal><p class="kicker">Questions</p><h2>Before you <em>arrive.</em></h2></div>
+<div class="faq" data-stagger>
+  <details data-reveal><summary>How do I get there?</summary><p>We collect every guest from the airport, a fifty-minute drive along the coast.</p></details>
+  <details data-reveal><summary>Can children stay?</summary><p>Guests of all ages are welcome in the Cliff Villas. The Horizon Suites and the Penthouse are adults only.</p></details>
+  <details data-reveal><summary>When is check-in?</summary><p>Whenever you arrive. If your suite isn't ready yet, the pool and the bar are.</p></details>
+  <details data-reveal><summary>Can I cancel?</summary><p>Yes, free of charge until 14 days before arrival.</p></details>
+</div></section>
+<section class="bp" id="contact"><div class="grid3" data-stagger>
+  <div data-reveal><span class="n">Write</span><h3>reservations@ondessa.example</h3><p>We reply within a few hours.</p></div>
+  <div data-reveal><span class="n">Call</span><h3>+00 000 000 000</h3><p>Every day, 8 am to 10 pm.</p></div>
+  <div data-reveal><span class="n">Find us</span><h3>Cape Ondessa</h3><p>The Amber Coast. Fictional, sadly.</p></div>
+</div></section>
+</main>
+<footer class="bp-footer">
+  <div class="cols" data-stagger>
+    <div data-reveal><a href="index.html" style="font-family:var(--serif);letter-spacing:0.5em;color:var(--brass);font-size:20px;margin:0">ONDESSA</a>
+      <p class="lead" style="margin-top:16px;font-size:13px;color:var(--text-dim)">A cliffside retreat of twenty-four suites, above a warm and quiet sea.</p></div>
+    <div data-reveal><h4>Stay</h4><a href="suites.html">Suites</a><a href="pool.html">Pool</a><a href="spa.html">Spa</a><a href="reserve.html">Reserve</a></div>
+    <div data-reveal><h4>Taste</h4><a href="dining.html">Dining</a><a href="bar.html">The Bar</a><a href="gallery.html">Gallery</a><a href="story.html">Our story</a></div>
+    <div data-reveal><h4>Visit</h4><address>Cape Ondessa<br>The Amber Coast</address><a href="reserve.html#contact">Contact</a></div>
+  </div>
+  <p class="fine">© 2026 Ondessa. A fictional concept. All imagery AI-generated.</p>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

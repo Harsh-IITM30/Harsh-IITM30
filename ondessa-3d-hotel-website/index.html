@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONDESSA — Where the day ends slowly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="mark">ONDESSA</div>
+  <div class="bar"><i id="loadbar"></i></div>
+</div>
+
+<nav id="brandnav" aria-label="Main">
+  <a class="mark" href="index.html">ONDESSA</a>
+  <div class="links"><a href="story.html">Story</a><a href="suites.html">Suites</a><a href="dining.html">Dining</a><a href="bar.html">Bar</a><a href="spa.html">Spa</a><a href="pool.html">Pool</a><a href="gallery.html">Gallery</a><a class="only-m" href="reserve.html">Reserve</a></div>
+  <a class="navcta" href="reserve.html">Reserve</a>
+  <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+</nav>
+
+<div id="track">
+  <div id="stage">
+    <canvas id="film" aria-label="A walk through the Ondessa resort, from arrival to the pool at night"></canvas>
+    <div id="vignette"></div>
+
+    <!-- data-in/hold/out are scroll fractions, calibrated to build_master's chapter output -->
+    <div class="caption cap-center" data-in="-0.05" data-hold="0.01" data-out="0.075">
+      <h1>ONDESSA</h1>
+      <p>A cliffside retreat. Where the day ends slowly.</p>
+    </div>
+
+    <div class="caption cap-left" data-in="0.135" data-hold="0.17" data-out="0.225">
+      <div class="ch">Chapter I</div>
+      <h2>Arrival</h2>
+      <p>The road ends. The quiet begins.</p>
+    </div>
+
+    <div class="caption cap-right" data-in="0.26" data-hold="0.295" data-out="0.35">
+      <div class="ch">Chapter II</div>
+      <h2>The Lobby</h2>
+      <p>Travertine, walnut, and the sea framed like a painting.</p>
+    </div>
+
+    <div class="caption cap-left" data-in="0.385" data-hold="0.42" data-out="0.475">
+      <div class="ch">Chapter III</div>
+      <h2>The Bar</h2>
+      <p>Forty-year pours, <em>poured slowly.</em></p>
+    </div>
+
+    <div class="caption cap-right" data-in="0.51" data-hold="0.545" data-out="0.6">
+      <div class="ch">Chapter IV</div>
+      <h2>Dining</h2>
+      <p>One table. One evening. One menu.</p>
+    </div>
+
+    <div class="caption cap-right" data-in="0.635" data-hold="0.67" data-out="0.725">
+      <div class="ch">Chapter V</div>
+      <h2>The Suites</h2>
+      <div class="specs-mini">
+        <span>Size</span><b>120 m²</b>
+        <span>View</span><b>Open sea</b>
+        <span>Pool</span><b>Private plunge</b>
+        <span>Service</span><b>Butler, 24 h</b>
+      </div>
+    </div>
+
+    <div class="caption cap-left" data-in="0.76" data-hold="0.8" data-out="0.855">
+      <div class="ch">Chapter VI</div>
+      <h2>The Pool</h2>
+      <p>The horizon, <em>at eye level.</em></p>
+    </div>
+
+    <div class="caption cap-bottom" data-in="0.9" data-hold="0.97" data-out="1.1">
+      <h2>Stay.</h2>
+      <p>Twenty-four suites above the sea.</p>
+      <a class="cta" href="#reserve">Reserve your suite</a>
+    </div>
+
+    <div id="scroll-cue">Scroll</div>
+  </div>
+</div>
+
+<section class="bp bp-manifesto" id="story">
+  <div data-reveal><p class="kicker">Ondessa</p><h2>Twenty-four suites. <em>One horizon.</em></h2></div>
+</section>
+
+<section class="bp">
+  <div class="bp-split">
+    <div data-reveal>
+      <p class="kicker">Origin</p>
+      <h2>A keeper's house, rebuilt.</h2>
+      <p class="lead">In 1924 a lighthouse keeper built a stone house on this cliff and refused to leave it. We kept his walls and his view, and added very little else.</p><a class="more" href="story.html">Read our story</a>
+    </div>
+    <img class="img-blend" data-reveal="wipe" src="img/facade.webp" alt="The resort's sandstone façade at dusk, every window lit" loading="lazy">
+  </div>
+</section>
+
+<section class="bp" id="suites">
+  <div data-reveal><p class="kicker">Suites</p><h2>Rooms that face <em>the sea.</em></h2><a class="more" href="suites.html">All suites</a></div>
+  <div class="suites" data-stagger>
+    <article class="suite" data-reveal>
+      <div class="suite-figure"><img src="img/suite-horizon.webp" alt="Horizon Suite: walnut headboard, linen bed, glass doors to a terrace" loading="lazy"></div>
+      <div class="body"><h3>Horizon Suite</h3><div class="meta">120 m² · Terrace · Sea view</div><div class="price">From €1,400 a night</div></div>
+    </article>
+    <article class="suite" data-reveal>
+      <div class="suite-figure"><img src="img/villa.webp" alt="Cliff Villa: daybeds under a pergola beside a private infinity pool" loading="lazy"></div>
+      <div class="body"><h3>Cliff Villa</h3><div class="meta">210 m² · Private pool · Pergola</div><div class="price">From €2,900 a night</div></div>
+    </article>
+    <article class="suite" data-reveal>
+      <div class="suite-figure"><img src="img/penthouse-pano.webp" alt="Lighthouse Penthouse: a round room with a wall of windows and a brass telescope" loading="lazy"></div>
+      <div class="body"><h3>Lighthouse Penthouse</h3><div class="meta">Round room · 360° view · Telescope</div><div class="price">From €4,800 a night</div></div>
+    </article>
+  </div>
+</section>
+
+<section class="bp"><div class="bp-stats" data-stagger>
+  <div data-reveal><div class="num">24</div><div class="lbl">Suites</div></div>
+  <div data-reveal><div class="num">3</div><div class="lbl">Restaurants</div></div>
+  <div data-reveal><div class="num">1</div><div class="lbl">Infinity pool</div></div>
+  <div data-reveal><div class="num">0</div><div class="lbl">Crowds</div></div>
+</div></section>
+
+<section class="bp" id="dining">
+  <div class="bp-split flip">
+    <div data-reveal>
+      <p class="kicker">Dining</p>
+      <h2>Caught at dawn. <em>Served at dusk.</em></h2>
+      <p class="lead">The menu is written each afternoon, once the boats come in. There's one seating on the terrace and no hurry at all.</p><a class="more" href="dining.html">See the menu</a>
+    </div>
+    <img class="img-blend" data-reveal="wipe" src="img/dish.webp" alt="Seared scallops and prawns on a slate plate by candlelight" loading="lazy">
+  </div>
+</section>
+
+<section class="bp">
+  <div class="bp-split">
+    <div data-reveal>
+      <p class="kicker">The Bar</p>
+      <h2>Amber hours.</h2>
+      <p class="lead">Old spirits and older recipes, stirred by hand. Ask for whatever the bartender is drinking.</p><a class="more" href="bar.html">Visit the bar</a>
+    </div>
+    <img class="img-blend" data-reveal="wipe" src="img/cocktail.webp" alt="An amber cocktail with an orange twist on a marble bar" loading="lazy">
+  </div>
+</section>
+
+<section class="bp" id="spa">
+  <div class="bp-split flip">
+    <div data-reveal>
+      <p class="kicker">Spa</p>
+      <h2>Carved into <em>the cliff.</em></h2>
+      <p class="lead">Treatment rooms in the keeper's old stone cellars. There's candlelight and warm steam, and your phone stays outside.</p><a class="more" href="spa.html">Explore the spa</a>
+    </div>
+    <img class="img-blend" data-reveal="wipe" src="img/spa-vault.webp" alt="A vaulted stone treatment room lit by candles" loading="lazy">
+  </div>
+</section>
+
+<section class="bp bp-quotes" data-stagger>
+  <div data-reveal><blockquote>"I didn't check my phone for four days. I didn't miss it once."</blockquote><cite>Guest, Horizon Suite</cite></div>
+  <div data-reveal><blockquote>"The kind of quiet you have to travel a long way to find."</blockquote><cite>Guest, Cliff Villa</cite></div>
+  <div data-reveal><blockquote>"We watched the sun set from the pool every single night."</blockquote><cite>Guest, Lighthouse Penthouse</cite></div>
+</section>
+
+<section id="gallery" style="padding: 8vh 0 12vh">
+  <div class="bp" style="padding-top:0;padding-bottom:6vh" data-reveal><p class="kicker">Gallery</p><h2>Slow days.</h2><a class="more" href="gallery.html">Full gallery</a></div>
+  <div class="strip" data-reveal>
+    <img class="wide" src="img/pool-sunset.webp" alt="Infinity pool meeting the sea at sunset" loading="lazy">
+    <img src="img/entrance.webp" alt="Lantern-lit stone path to the glass entrance doors" loading="lazy">
+    <img class="wide" src="img/lobby.webp" alt="Double-height lobby with a brass chandelier and sea view" loading="lazy">
+    <img src="img/old-fashioned.webp" alt="A whisky cocktail in a cut-crystal glass" loading="lazy">
+    <img class="wide" src="img/suite-sunrise.webp" alt="A linen bed facing floor-to-ceiling windows at sunrise" loading="lazy">
+    <img src="img/spa.webp" alt="Candlelit stone treatment room with an orchid" loading="lazy">
+    <img class="wide" src="img/penthouse.webp" alt="Lighthouse Penthouse at dusk, bookshelves and a spiral stair" loading="lazy">
+    <img src="img/dining-terrace.webp" alt="A candlelit table for two on a terrace above the sea" loading="lazy">
+    <img class="wide" src="img/pool-night.webp" alt="The pool glowing turquoise at night below the lit resort" loading="lazy">
+  </div>
+</section>
+
+<section class="bp bp-ctaband" id="reserve">
+  <div data-reveal>
+    <p class="kicker">Reserve</p>
+    <h2>The horizon is <em>waiting.</em></h2>
+    <form class="reserve">
+      <label>Arrive<input type="date" required></label>
+      <label>Depart<input type="date" required></label>
+      <label>Guests<select><option>2 guests</option><option>1 guest</option><option>3 guests</option><option>4 guests</option></select></label>
+      <button class="cta" type="submit">Check availability</button>
+    </form>
+    <p class="reserve-note" id="note" role="status"></p>
+  </div>
+</section>
+
+<footer class="bp-footer">
+  <div class="cols" data-stagger>
+    <div data-reveal><a href="index.html" style="font-family:var(--serif);letter-spacing:0.5em;color:var(--brass);font-size:20px;margin:0">ONDESSA</a>
+      <p class="lead" style="margin-top:16px;font-size:13px;color:var(--text-dim)">A cliffside retreat of twenty-four suites, above a warm and quiet sea.</p></div>
+    <div data-reveal><h4>Stay</h4><a href="suites.html">Suites</a><a href="pool.html">Pool</a><a href="spa.html">Spa</a><a href="reserve.html">Reserve</a></div>
+    <div data-reveal><h4>Taste</h4><a href="dining.html">Dining</a><a href="bar.html">The Bar</a><a href="gallery.html">Gallery</a><a href="story.html">Our story</a></div>
+    <div data-reveal><h4>Visit</h4><address>Cape Ondessa<br>The Amber Coast</address><a href="reserve.html#contact">Contact</a></div>
+  </div>
+  <p class="fine">© 2026 Ondessa. A fictional concept. All imagery AI-generated.</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
