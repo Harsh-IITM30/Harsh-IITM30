@@ -207,31 +207,5 @@ window.LOOKS = [
     "leather-boot"
    ]
   ]
- },
- {
-  "id": "olive",
-  "word": "OLIVE",
-  "g": "men",
-  "ink": "#1f2614",
-  "c1": "#b9b48a",
-  "c2": "#4f5634",
-  "desc": "Olive utility on a hill-station verandah. Workwear, at golden hour.",
-  "pieces": [
-   [
-    "Cotton field jacket",
-    720,
-    "cotton-field-jacket"
-   ],
-   [
-    "Pleated chino",
-    360,
-    "pleated-chino"
-   ],
-   [
-    "Suede derby",
-    540,
-    "suede-derby"
-   ]
-  ]
  }
 ];
