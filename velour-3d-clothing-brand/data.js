@@ -59,22 +59,22 @@ window.LOOKS = [
   "ink": "#3a0a1e",
   "c1": "#d0256f",
   "c2": "#4a0620",
-  "desc": "Olive utility in a durbar hall of velvet and gold. Workwear, after dark.",
+  "desc": "Ivory raw silk and liquid gold in a durbar hall of velvet. A wedding, after dark.",
   "pieces": [
    [
-    "Cotton field jacket",
-    720,
-    "cotton-field-jacket"
+    "Raw-silk bandhgala",
+    1450,
+    "raw-silk-bandhgala"
    ],
    [
-    "Pleated chino",
-    360,
-    "pleated-chino"
+    "Gold tissue saree",
+    1800,
+    "gold-tissue-saree"
    ],
    [
-    "Suede derby",
-    540,
-    "suede-derby"
+    "Organza veil cape",
+    860,
+    "organza-veil-cape"
    ]
   ]
  },
@@ -205,6 +205,32 @@ window.LOOKS = [
     "Leather boot",
     880,
     "leather-boot"
+   ]
+  ]
+ },
+ {
+  "id": "olive",
+  "word": "OLIVE",
+  "g": "men",
+  "ink": "#1f2614",
+  "c1": "#b9b48a",
+  "c2": "#4f5634",
+  "desc": "Olive utility on a hill-station verandah. Workwear, at golden hour.",
+  "pieces": [
+   [
+    "Cotton field jacket",
+    720,
+    "cotton-field-jacket"
+   ],
+   [
+    "Pleated chino",
+    360,
+    "pleated-chino"
+   ],
+   [
+    "Suede derby",
+    540,
+    "suede-derby"
    ]
   ]
  }
