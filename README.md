@@ -23,5 +23,6 @@ Web design and development studio building industry-specific websites — hotels
 - [Mr FOXY — Admin Dashboard & Backend](https://mrfoxyclmp.harshdigitalstudio.com/#admin) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/mr-foxy-backend)
 - [BURGER THEORY — 3D Scroll Café Website](https://3dscrollburger.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-cafe-website)
 - [AURUM One — 3D Scroll Coffee Machine Website](https://3dscrollcoffee.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-coffee-website)
+- [VELOUR — 3D Clothing Brand Website](https://3d-clothingbrand.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/velour-3d-clothing-brand)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.

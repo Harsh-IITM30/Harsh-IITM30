@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELOUR — Collection Seven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader"><span>VELOUR</span></div>
+
+<!--HEADER--><header id="nav">
+  <a href="index.html" class="brand">VELOUR</a>
+  <nav><a href="collection.html">Collection</a><a href="women.html">Women</a><a href="men.html">Men</a><a href="atelier.html">Atelier</a><a href="house.html">House</a><a href="journal.html">Journal</a></nav>
+  <div class="nav-r"><a class="bag" href="bag.html">Bag <b data-bag-count>0</b></a><button class="menu-btn" aria-label="Menu" aria-expanded="false">Menu</button></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a href="collection.html">Collection</a><a href="women.html">Women</a><a href="men.html">Men</a><a href="atelier.html">Atelier</a><a href="house.html">House</a><a href="journal.html">Journal</a><a href="stores.html">Stores</a><a href="contact.html">Contact</a></div><!--/HEADER-->
+
+<!-- HERO: Flow video full-bleed -->
+<section id="top" class="hero">
+  <video class="hero-video" src="assets/video/hero.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Collection Seven · Autumn / Winter 26</p>
+    <h1 class="hero-word">VELOUR</h1>
+    <p class="hero-sub">Eight colours. Eight stories. One runway.</p>
+  </div>
+  <div class="scroll-cue"><span></span>Scroll to walk the runway</div>
+</section>
+
+<!-- RUNWAY: pinned, scroll-driven looks -->
+<section id="runway">
+  <div class="stage" id="stage">
+    <div class="layers" id="layers"></div>
+
+    <div class="hud">
+      <div class="hud-left">
+        <p class="look-no" id="lookNo">Look 01</p>
+        <h2 class="look-title" id="lookTitle">Ivory</h2>
+        <p class="look-desc" id="lookDesc"></p>
+        <button class="btn-shop" id="shopBtn">Shop the look <span>→</span></button>
+      </div>
+      <div class="hud-right">
+        <div class="counter"><b id="cur">01</b> / <span id="tot">08</span></div>
+        <div class="segments" id="segments"></div>
+        <div class="arrows">
+          <button id="prevBtn" aria-label="Previous look">←</button>
+          <button id="nextBtn" aria-label="Next look">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- COLLECTION GRID -->
+<section id="collection" class="section">
+  <div class="section-head" data-reveal>
+    <p class="eyebrow">The collection</p>
+    <h2>Every look, at a glance.</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="women">Women</button>
+      <button data-f="men">Men</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ATELIER FILM: clip expands on scroll -->
+<section id="atelier">
+  <div class="film-sticky">
+    <div class="film-frame" id="filmFrame">
+      <video src="assets/video/atelier.mp4" autoplay muted loop playsinline></video>
+      <div class="film-copy">
+        <p class="eyebrow">The atelier</p>
+        <h2>Cut slowly.<br><em>Worn for decades.</em></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO: words light up -->
+<section id="manifesto" class="section">
+  <p class="manifesto" id="manifestoText">We don't chase seasons. We build a wardrobe one colour at a time — tailored by hand, finished in small runs, and made to outlast the trend that inspired it.</p>
+</section>
+
+<!-- NUMBERS -->
+<section class="section stats">
+  <div data-reveal><b>42</b><span>hours of handwork per coat</span></div>
+  <div data-reveal><b>8</b><span>colours, one silhouette language</span></div>
+  <div data-reveal><b>300</b><span>pieces per look, never restocked</span></div>
+  <div data-reveal><b>1987</b><span>the year the first atelier opened</span></div>
+</section>
+
+<!-- JOURNAL / VOICES -->
+<section id="journal" class="section voices">
+  <blockquote data-reveal>"The rare runway that reads like a novel — every colour a chapter."<cite>Collector, Milan</cite></blockquote>
+  <blockquote data-reveal>"I bought the Indigo jacket in 2019. It still looks new."<cite>Client, Mumbai</cite></blockquote>
+</section>
+
+<!-- CTA -->
+<section class="section cta" data-reveal>
+  <p class="eyebrow">The private list</p>
+  <h2>Join the private list.</h2>
+  <p>Early access to every drop. Nothing else.</p>
+  <form data-form="You're on the list. Welcome to the house.">
+    <input type="email" required placeholder="Your email" aria-label="Email">
+    <button>Request access</button>
+    <p class="form-msg"></p>
+  </form>
+</section>
+
+<!--FOOTER--><footer>
+  <form class="foot-news" data-form="Welcome to the private list."><label>The private list — early access to every drop.</label>
+    <div><input type="email" required placeholder="Your email" aria-label="Email"><button>Join</button></div><p class="form-msg"></p></form>
+  <div class="foot-cols"><div><h4>Shop</h4><a href="collection.html">All looks</a><a href="women.html">Women</a><a href="men.html">Men</a><a href="bag.html">Your bag</a></div><div><h4>House</h4><a href="house.html">Our story</a><a href="atelier.html">Atelier</a><a href="journal.html">Journal</a><a href="press.html">Press</a><a href="careers.html">Careers</a></div><div><h4>Client care</h4><a href="contact.html">Contact</a><a href="appointment.html">Book a fitting</a><a href="stores.html">Stores</a><a href="shipping.html">Shipping</a><a href="returns.html">Returns</a><a href="size-guide.html">Size guide</a><a href="care.html">Care guide</a><a href="faq.html">FAQ</a></div><div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+  <div class="foot-word">VELOUR</div>
+  <p class="fine">© 2026 Velour. A fictional house. Made in Jaipur.</p>
+</footer>
+<div class="toast" id="toast"></div><!--/FOOTER-->
+
+<!-- SHOP THE LOOK DRAWER -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+  <div class="drawer-hero" id="drawerHero"></div>
+  <div class="drawer-body">
+    <p class="eyebrow" id="drawerNo"></p>
+    <h3 id="drawerTitle"></h3>
+    <ul class="pieces" id="pieces"></ul>
+    <div class="sizes" id="sizes"></div>
+    <div class="drawer-total">Complete look <b id="total"></b></div>
+    <button class="btn-add" id="addBtn">Add look to bag</button>
+    <button class="btn-link" id="lookLink">View the full look →</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
