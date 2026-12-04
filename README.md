@@ -4,6 +4,7 @@ Web design and development studio building industry-specific websites — hotels
 
 ## Live portfolio websites
 
+- [Harsh Sharma — Portfolio](https://www.harshdigitalstudio.com)
 - [The Grand Aurelle — Luxury Hotel, Udaipur](https://hotel1.harshdigitalstudio.com)
 - [Aurelia Grand — Banquet Hall & Wedding Venue, New Delhi](https://banquet1.harshdigitalstudio.com)
 - [APEX Athletic Club — Gym, New Delhi](https://gym1.harshdigitalstudio.com)
