@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catering &amp; Events — Ember &amp; Dum</title><meta name="description" content="Dum biryani and tandoor for weddings, parties and offices."><meta name="theme-color" content="#0a0806">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="js/site.js"></script>
+</head>
+<body data-page="catering">
+<main>
+  <section class="page-hero"><div class="bg"><img src="img/k4.webp" alt="" data-parallax=".15"></div>
+    <div class="wrap"><span class="eyebrow" data-reveal>Catering &amp; events</span><h1 class="h1" style="margin-top:20px;max-width:12ch" data-split>We bring the <em>coals</em> to you.</h1><p class="lede" style="margin-top:24px" data-reveal>Sealed handis, a live tandoor and our own cooks, from twenty guests to five hundred.</p></div></section>
+  <section class="pan" data-pan><img src="img/feast.webp" alt="A long table set with an Indian feast"></section>
+  <section class="section"><div class="wrap">
+    <span class="eyebrow" data-reveal>Packages</span><h2 class="h2" style="margin:20px 0 50px" data-split>Pick a table <em>size.</em></h2>
+    <div class="pkgs" data-stagger>
+      <div class="pkg"><span class="eyebrow">Gathering</span><div class="price">₹1,200<small> / guest</small></div><ul><li>20–60 guests</li><li>One biryani, two curries, breads</li><li>Delivered in sealed handis</li></ul><a class="link" href="#enquire">Enquire →</a></div>
+      <div class="pkg feature"><span class="eyebrow">Celebration</span><div class="price">₹1,850<small> / guest</small></div><ul><li>60–200 guests</li><li>Live tandoor and kebab counter</li><li>Lid-lifting at the table</li><li>Service staff included</li></ul><a class="link" href="#enquire">Enquire →</a></div>
+      <div class="pkg"><span class="eyebrow">Wedding</span><div class="price">Custom</div><ul><li>200–500+ guests</li><li>Full menu tasting beforehand</li><li>Multiple live stations</li><li>Dedicated event chef</li></ul><a class="link" href="#enquire">Enquire →</a></div>
+    </div>
+  </div></section>
+  <section class="section" id="enquire" style="padding-top:0"><div class="wrap grid-2" style="align-items:start">
+    <div><span class="eyebrow" data-reveal>Enquire</span><h2 class="h2" style="margin:20px 0" data-split>Tell us about the <em>day.</em></h2><p class="lede" data-reveal>We reply within one working day with a menu and a quote.</p></div>
+    <form class="form" data-reveal>
+      <div class="two"><div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name"></div><div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+      <div class="two"><div class="field"><label for="c-date">Event date</label><input id="c-date" name="date" type="date" required></div><div class="field"><label for="c-guests">Guests</label><input id="c-guests" name="guests" type="number" min="20" required></div></div>
+      <div class="field"><label for="c-notes">Anything else</label><textarea id="c-notes" name="notes"></textarea></div>
+      <button class="btn solid" type="submit" style="justify-self:start">Send enquiry <span class="arr">→</span></button>
+      <p class="form-done">Thank you. We'll call you within a day.</p>
+    </form>
+  </div></section>
+</main>
+</body>
+</html>

@@ -25,5 +25,6 @@ Web design and development studio building industry-specific websites — hotels
 - [AURUM One — 3D Scroll Coffee Machine Website](https://3dscrollcoffee.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/3d-scroll-coffee-website)
 - [VELOUR — 3D Clothing Brand Website](https://3d-clothingbrand.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/velour-3d-clothing-brand)
 - [ONDESSA — 3D Scroll Luxury Hotel Website](https://3d-hotelwebsite.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/ondessa-3d-hotel-website)
+- [Ember & Dum — 3D Scroll Biryani & Tandoor Restaurant Website](https://3d-restaurant.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/ember-and-dum-3d-restaurant-website)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
