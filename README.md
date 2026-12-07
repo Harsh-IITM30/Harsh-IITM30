@@ -27,5 +27,7 @@ Web design and development studio building industry-specific websites — hotels
 - [VELOUR — 3D Clothing Brand Website](https://3d-clothingbrand.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/velour-3d-clothing-brand)
 - [ONDESSA — 3D Scroll Luxury Hotel Website](https://3d-hotelwebsite.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/ondessa-3d-hotel-website)
 - [Ember & Dum — 3D Scroll Biryani & Tandoor Restaurant Website](https://3d-restaurant.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/ember-and-dum-3d-restaurant-website)
+- [The Linden Residences — 3D Blueprint Walkthrough Real Estate Website](https://realestate-walkthrough.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/linden-residences-3d-real-estate-website)
+- [Aarav weds Meera — 3D Scroll Wedding Invitation Website](https://wedding-invitation.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aarav-meera-3d-wedding-invitation-website)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
