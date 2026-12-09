@@ -29,5 +29,6 @@ Web design and development studio building industry-specific websites — hotels
 - [Ember & Dum — 3D Scroll Biryani & Tandoor Restaurant Website](https://3d-restaurant.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/ember-and-dum-3d-restaurant-website)
 - [The Linden Residences — 3D Blueprint Walkthrough Real Estate Website](https://realestate-walkthrough.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/linden-residences-3d-real-estate-website)
 - [Aarav weds Meera — 3D Scroll Wedding Invitation Website](https://wedding-invitation.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aarav-meera-3d-wedding-invitation-website)
+- [Tamarind House — Modern Indian Kitchen Restaurant Website](https://tamarind-house.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/tamarind-house-restaurant-website)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
