@@ -33,5 +33,6 @@ Web design and development studio building industry-specific websites — hotels
 - [Tidepool Drink Café — 3D Scroll Iced Drinks Café Website](https://tidepool-drink-cafe.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/tidepool-drink-cafe-website)
 - [Kestrel Ridge — 3D Scroll Luxury Homes Real Estate Website](https://3d-realestate-kestrel-ridge.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/kestrel-ridge-3d-real-estate-website)
 - [Aurelia Residences — 3D Scroll Luxury Apartments Real Estate Website](https://3d-realestate-aurelia-residences.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-residences-3d-real-estate-website)
+- [Ember & Frost — 3D Holiday Clothing Brand Website](https://3d-brand-clothing.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/ember-and-frost-3d-clothing-brand-website)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
