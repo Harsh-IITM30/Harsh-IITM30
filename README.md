@@ -31,5 +31,7 @@ Web design and development studio building industry-specific websites — hotels
 - [Aarav weds Meera — 3D Scroll Wedding Invitation Website](https://wedding-invitation.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aarav-meera-3d-wedding-invitation-website)
 - [Tamarind House — 3D Scroll Modern Indian Kitchen/Restaurant Website](https://tamarind-house.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/tamarind-house-restaurant-website)
 - [Tidepool Drink Café — 3D Scroll Iced Drinks Café Website](https://tidepool-drink-cafe.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/tidepool-drink-cafe-website)
+- [Kestrel Ridge — 3D Scroll Luxury Homes Real Estate Website](https://3d-realestate-kestrel-ridge.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/kestrel-ridge-3d-real-estate-website)
+- [Aurelia Residences — 3D Scroll Luxury Apartments Real Estate Website](https://3d-realestate-aurelia-residences.harshdigitalstudio.com/) · [source](https://github.com/Harsh-IITM30/Harsh-IITM30/tree/main/aurelia-residences-3d-real-estate-website)
 
 Each site is a complete, working website: real content architecture, enquiry flows, and SEO-ready page structure.
