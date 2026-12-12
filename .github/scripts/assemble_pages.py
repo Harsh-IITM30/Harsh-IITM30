@@ -7,7 +7,7 @@ https://<user>.github.io/<repo>/<folder>/. Source files in the repository are no
 import os, re, shutil, sys, pathlib
 
 repo = sys.argv[1]                     # e.g. Harsh-IITM30
-static = ["aurelia-dental-studio", "aurelia-dental-studio-v2"]
+static = []  # site source now lives in private repos; every site has its own domain (see REDIRECTS)
 REDIRECTS = {"3d-scroll-cafe-website": "https://3dscrollburger.harshdigitalstudio.com/",
              "3d-scroll-coffee-website": "https://3dscrollcoffee.harshdigitalstudio.com/",
              "aurelia-dental-studio": "https://dentalclinicstyle1.harshdigitalstudio.com/",
