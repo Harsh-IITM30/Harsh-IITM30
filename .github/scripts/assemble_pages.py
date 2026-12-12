@@ -13,7 +13,19 @@ REDIRECTS = {"3d-scroll-cafe-website": "https://3dscrollburger.harshdigitalstudi
              "aurelia-dental-studio": "https://dentalclinicstyle1.harshdigitalstudio.com/",
              "aurelia-dental-studio-v2": "https://dentalclinicclstyle2.harshdigitalstudio.com/",
              "aurelia-dental-studio-v3": "https://dentalclinicstyle3.harshdigitalstudio.com/",
-             "velour-3d-clothing-brand": "https://3d-clothingbrand.harshdigitalstudio.com/"}
+             "velour-3d-clothing-brand": "https://3d-clothingbrand.harshdigitalstudio.com/",
+             "the-grand-aurelle": "https://hotel1.harshdigitalstudio.com/",
+             "banquet-hall": "https://banquet1.harshdigitalstudio.com/",
+             "gym": "https://gym1.harshdigitalstudio.com/",
+             "beauty-salon": "https://salon1.harshdigitalstudio.com/",
+             "specialist-doctor": "https://doctor1.harshdigitalstudio.com/",
+             "resorts": "https://resorts1.harshdigitalstudio.com/",
+             "dental-clinic": "https://dental1.harshdigitalstudio.com/",
+             "wedding-venue": "https://wedding1.harshdigitalstudio.com/",
+             "real-estate-developer": "https://realestate1.harshdigitalstudio.com/",
+             "restaurant": "https://restaurant1.harshdigitalstudio.com/",
+             "interior-designers": "https://interiors1.harshdigitalstudio.com/",
+             "peakline-roofing": "https://roofingservicemp.harshdigitalstudio.com/"}
 out = pathlib.Path("_site"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
 
 ATTR = re.compile(r'(\b(?:href|src|action|poster|data-src)\s*=\s*["\'])/(?!/)')
