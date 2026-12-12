@@ -26,7 +26,8 @@ REDIRECTS = {"3d-scroll-cafe-website": "https://3dscrollburger.harshdigitalstudi
              "restaurant": "https://restaurant1.harshdigitalstudio.com/",
              "interior-designers": "https://interiors1.harshdigitalstudio.com/",
              "peakline-roofing": "https://roofingservicemp.harshdigitalstudio.com/",
-             "vaarani-silk-saree-brand-website": "https://banrasi-sarree-brand.harshdigitalstudio.com/"}
+             "vaarani-silk-saree-brand-website": "https://banrasi-sarree-brand.harshdigitalstudio.com/",
+             "sei-piatti-pasta-bar-website": "https://dish-cafe.harshdigitalstudio.com/"}
 out = pathlib.Path("_site"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
 
 ATTR = re.compile(r'(\b(?:href|src|action|poster|data-src)\s*=\s*["\'])/(?!/)')
